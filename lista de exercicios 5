@@ -1,0 +1,127 @@
+package exercicios;
+import java.util.*;
+public class Aritmetica5 {
+static Scanner entrada = new Scanner(System.in);
+public static void main(String[] args) {
+	//Quantidadedepalavras();
+	//LeituraInvertida();
+	//Maiusculaseminisculas();
+	//Criptografia();
+	//PesquisaPalavra();
+	ConverterPalavra();
+}
+public static void Quantidadedepalavras() {
+	System.out.println("Digite uma frase:");
+	String frase = entrada.nextLine();
+	String[] palavras = frase.split(" ");
+	for(String palavra : palavras) {
+		System.out.println(palavra);
+	}
+}
+public static void LeituraInvertida() {
+	String fraseinvertida = "";
+	int contador = 0;
+	System.out.println("Digite uma frase:");
+	String frase = entrada.nextLine();
+	String[] palavras = frase.split(" ");
+	for(String palavra : palavras) {
+		if(palavra.toUpperCase().charAt(0) == 'A') {
+		contador++;
+		}
+	}
+	for(int i = frase.length()-1;i >= 0;i--) {
+		fraseinvertida += frase.charAt(i);
+	}
+	System.out.println(fraseinvertida);
+	System.out.println("A quantidade de palavras que começam com A é " + contador);
+}
+public static void Maiusculaseminisculas() {
+	int minuscula = 0;
+	int maiuscula = 0;
+	System.out.println("Digite uma frase:");
+	String frase = entrada.nextLine();
+	
+	System.out.println(frase);
+	
+	for(int i = 0;i < frase.length();i++) {
+		if(frase.toLowerCase().charAt(i) == frase.charAt(i)) {
+			minuscula++;
+			frase.replace(frase.charAt(i),frase.toUpperCase().charAt(i));
+		}
+		if(frase.toUpperCase().charAt(i) == frase.charAt(i)) {
+			maiuscula++;
+			frase.replace(frase.charAt(i), frase.toLowerCase().charAt(i));
+		}
+		
+		
+	}
+	System.out.println(minuscula);
+	System.out.println(maiuscula);
+	System.out.println("A Frase escrita ao inverso é " + frase);
+}
+public static void Criptografia() {
+	String resultado = "";
+	String alfabeto = "abcdefghijklmnopqrstuvwxyz";
+	System.out.println("Digite uma frase:");
+	String frase = entrada.nextLine();
+	
+	System.out.println("informe um numero de 1 a 10:");
+	int n = entrada.nextInt();
+	
+	for(int i = 0;i < frase.length();i++) {
+		resultado = frase.replace(frase.charAt(i), alfabeto.charAt(i + n));
+}
+	System.out.println("A Frase é " + frase);
+	System.out.println("A frase criptografada é " + resultado);
+	}
+public static void PesquisaPalavra() {
+	System.out.println("Informe uma frase:");
+	String frase = entrada.nextLine();
+	
+	System.out.println("Digite a palavra a ser encontrada:");
+	String palavrafrase = entrada.nextLine();
+	String[] palavras = frase.split(" ");
+	String resultado = "";
+	int n = 0;
+	for(String palavra : palavras) {
+		if(palavra.equalsIgnoreCase(palavrafrase)) {
+			resultado += " " + palavra.toUpperCase();
+			n++;
+		}else {
+		resultado += " " + palavra.toLowerCase();
+	}
+	}
+	if(n == 0) {
+		System.out.println("Palavra não encontrada");
+	}
+	System.out.println(resultado);
+}
+public static void ConverterPalavra() {
+	System.out.println("Informe uma frase:");
+	String frase = entrada.nextLine();
+	String resultado = "";
+	String frasenova = "";
+	String[] palavras = frase.split(" ");
+	boolean encontrado = false;
+	System.out.println("Digite a palavra a ser encontrada:");
+	String palavrafrase = entrada.nextLine();
+    System.out.println("Digite uma nova palavra:");
+    String novapalavra = entrada.nextLine();
+	for(String palavra : palavras) {
+		if(palavrafrase.equalsIgnoreCase(palavra)) {
+			resultado += " " + palavra.toUpperCase();
+			frasenova += " " + novapalavra.toUpperCase(); 
+			encontrado = true;
+		}else {
+			resultado += " " + palavra.toLowerCase();
+			frasenova += " " + palavra.toLowerCase();
+		
+		} 
+		
+	}
+	String resultadopalavra = encontrado == true ? " " : "Palavra não encontrada";
+	System.out.println("A Frase com maiusculo é " + resultado);
+	System.out.println("A Frase com a nova palavra é " + frasenova);
+	System.out.println(resultadopalavra);
+	}
+}
